@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión | Sentidos Tienda</title>
+    <link rel="stylesheet" href="estilos.css/estilos.css">
+</head>
+<body class="fondo-bienvenida">
+
+    <div class="caja-login" style="width: 100%; margin: 0;">
+        <span style="font-size: 2.5rem; display: block; margin-bottom: 0.5rem;">🔐</span>
+        <h2>Acceso Administrador</h2>
+        <p style="color: var(--texto-gris); font-size: 0.9rem; margin-bottom: 1.5rem;">
+            Ingresa tus credenciales para gestionar la tienda
+        </p>
+
+        <form id="form-login">
+            <div class="grupo-input">
+                <label for="usuario">Usuario:</label>
+                <input type="text" id="usuario" placeholder=" " required>
+            </div>
+            <div class="grupo-input">
+                <label for="clave">Contraseña:</label>
+                <input type="password" id="clave" placeholder="" required>
+            </div>
+            <button type="submit" class="btn-primario">Ingresar al Panel</button>
+        </form>
+
+        <p id="mensaje-error" style="color: #E05770; font-weight: 700; font-size: 0.85rem; margin-top: 1rem;" class="oculto">
+            ❌ Usuario o contraseña incorrectos
+        </p>
+
+        <div style="margin-top: 1.5rem; border-top: 1px solid var(--borde-suave); padding-top: 1rem;">
+            <a href="index.html" style="color: var(--texto-gris); text-decoration: none; font-size: 0.9rem; font-weight: 600;">
+                ← Volver al inicio
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_USER = 'Sentidos';
+        const ADMIN_PASS = 'Sentidos2026';
+
+        if (sessionStorage.getItem('adminLogueado') === 'true') {
+            window.location.href = 'admin.html';
+        }
+
+        document.getElementById('form-login').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const user = document.getElementById('usuario').value.trim();
+            const pass = document.getElementById('clave').value.trim();
+            const mensajeError = document.getElementById('mensaje-error');
+
+            if (user === ADMIN_USER && pass === ADMIN_PASS) {
+                sessionStorage.setItem('adminLogueado', 'true');
+                window.location.href = 'admin.html';
+            } else {
+                mensajeError.classList.remove('oculto');
+            }
+        });
+    </script>
+
+</body>
+</html>

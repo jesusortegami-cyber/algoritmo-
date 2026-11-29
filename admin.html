@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrador - Dulce Detalle</title>
+    <link rel="stylesheet" href="estilos.css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1>🎀 Panel Administrador</h1>
+        <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+            <a href="tienda.html" class="btn-nav">🛍️ Ver Tienda</a>
+            <button id="btn-cerrar-sesion" class="btn-nav">🚪 Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <!-- MENÚ DE NAVEGACIÓN DEL ADMIN -->
+    <nav class="menu-admin">
+        <div class="menu-admin-contenedor">
+            <button class="tab-admin activo" data-tab="vista-productos">📦 Productos e Inventario</button>
+            <button class="tab-admin" data-tab="vista-ventas">💰 Registrar y Ver Ventas</button>
+        </div>
+    </nav>
+
+    <main class="contenedor">
+
+        <!-- ========================================== -->
+        <!-- APARTADO 1: GESTIÓN DE PRODUCTOS           -->
+        <!-- ========================================== -->
+        <section id="vista-productos" class="seccion-tab">
+            <div class="panel-grid-admin">
+                <!-- Columna Izquierda: Formulario para agregar producto -->
+                <div class="tarjeta-admin">
+                    <h3>➕ Agregar Nuevo Producto</h3>
+                    <form id="form-producto">
+                        <div class="grupo-input">
+                            <label for="nombre-prod">Nombre del Producto:</label>
+                            <input type="text" id="nombre-prod" placeholder="Ej: Ancheta Cumpleaños" required>
+                        </div>
+
+                        <div class="grupo-input">
+                            <label for="categoria-prod">Categoría:</label>
+                            <select id="categoria-prod" required>
+                                <option value="Anchetas">Anchetas</option>
+                                <option value="Juguetes">Juguetes</option>
+                                <option value="Bolsas de regalo">Bolsas de regalo</option>
+                                <option value="Papelería">Papelería</option>
+                                <option value="Peluches">Peluches</option>
+                                <option value="Otros">Otros</option>
+                            </select>
+                        </div>
+
+                        <div class="grupo-input">
+                            <label for="precio-prod">Precio de Catálogo ($):</label>
+                            <input type="number" id="precio-prod" min="100" step="100" placeholder="Ej: 35000" required>
+                        </div>
+
+                        <div class="grupo-input">
+                            <label for="imagen-prod">Foto del Producto:</label>
+                            <input type="file" id="imagen-prod" accept="image/*" required>
+                        </div>
+
+                        <button type="submit" class="btn-primario">Guardar Producto</button>
+                    </form>
+                </div>
+
+                <!-- Columna Derecha: Inventario con filtros -->
+                <div class="tarjeta-admin">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+                        <h3>📋 Inventario Actual</h3>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <input type="text" id="buscar-inventario" placeholder="🔍 Buscar producto..." class="input-filtro-admin">
+                            <select id="filtro-cat-inventario" class="input-filtro-admin">
+                                <option value="Todas">Todas las categorías</option>
+                                <option value="Anchetas">Anchetas</option>
+                                <option value="Juguetes">Juguetes</option>
+                                <option value="Bolsas de regalo">Bolsas de regalo</option>
+                                <option value="Papelería">Papelería</option>
+                                <option value="Peluches">Peluches</option>
+                                <option value="Otros">Otros</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Foto</th>
+                                    <th>Producto</th>
+                                    <th>Categoría</th>
+                                    <th>Precio</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-inventario"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- APARTADO 2: REGISTRO Y HISTORIAL DE VENTAS -->
+        <!-- ========================================== -->
+        <section id="vista-ventas" class="seccion-tab oculto">
+            <div class="panel-grid-admin">
+                <!-- Columna Izquierda: Registrar Venta con filtro y precio personalizable -->
+                <div class="tarjeta-admin">
+                    <h3>🛒 Registrar Nueva Venta</h3>
+
+                    <!-- Filtro para encontrar rápido el producto a vender -->
+                    <div class="caja-filtro-venta">
+                        <p style="font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--texto-oscuro);">
+                            1. Busca o filtra el producto que vendiste:
+                        </p>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <input type="text" id="filtro-nombre-venta" placeholder="🔍 Escribe nombre..." class="input-filtro-admin" style="flex: 1;">
+                            <select id="filtro-cat-venta" class="input-filtro-admin">
+                                <option value="Todas">Todas</option>
+                                <option value="Anchetas">Anchetas</option>
+                                <option value="Juguetes">Juguetes</option>
+                                <option value="Bolsas de regalo">Bolsas de regalo</option>
+                                <option value="Papelería">Papelería</option>
+                                <option value="Otros">Otros</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <form id="form-venta" style="margin-top: 1rem;">
+                        <div class="grupo-input">
+                            <label for="select-producto-venta">2. Selecciona el Producto:</label>
+                            <select id="select-producto-venta" required></select>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="grupo-input">
+                                <label for="cantidad-venta">3. Cantidad:</label>
+                                <input type="number" id="cantidad-venta" value="1" min="1" required>
+                            </div>
+
+                            <div class="grupo-input">
+                                <label for="precio-personalizado-venta">4. Precio Unitario Final ($):</label>
+                                <input type="number" id="precio-personalizado-venta" min="0" step="100" required>
+                            </div>
+                        </div>
+                        <p style="font-size: 0.8rem; color: var(--texto-gris); margin-top: -0.5rem; margin-bottom: 1rem;">
+                            💡 Se llena automático con el precio normal, pero puedes editarlo si hiciste rebaja.
+                        </p>
+
+                        <div class="resumen-subtotal-previo">
+                            Total de esta venta: <strong id="vista-previa-subtotal">$ 0</strong>
+                        </div>
+
+                        <button type="submit" class="btn-primario btn-menta">✅ Guardar Venta</button>
+                    </form>
+                </div>
+
+                <!-- Columna Derecha: Resumen del Día y Tabla Filtrable de Ventas -->
+                <div class="tarjeta-admin">
+                    <div class="resumen-ventas-dia">
+                        <p>Total Vendido Hoy (<span id="fecha-hoy" style="display:inline; font-size:0.95rem;"></span>):</p>
+                        <span id="total-dia">$ 0</span>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.8rem;">
+                        <h4>📜 Historial de Ventas</h4>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <input type="date" id="filtro-fecha-historial" class="input-filtro-admin" title="Filtrar por fecha">
+                            <input type="text" id="filtro-texto-historial" placeholder="🔍 Buscar venta..." class="input-filtro-admin">
+                            <button type="button" id="btn-limpiar-filtros-ventas" class="btn-nav" style="background: var(--lavanda); font-size: 0.8rem; padding: 0.4rem 0.8rem;">Ver Todas</button>
+                        </div>
+                    </div>
+
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Producto</th>
+                                    <th>Cant.</th>
+                                    <th>Precio Venta</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-ventas-historial"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+
+    <script src="js/datos.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

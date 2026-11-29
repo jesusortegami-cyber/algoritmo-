@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dulce Detalle - Tienda de Regalos</title>
+    <link rel="stylesheet" href="estilos.css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1>🎁 Dulce Detalle</h1>
+        <a href="admin.html" class="btn-nav">🔒 Modo Administrador</a>
+    </header>
+
+    <main class="contenedor">
+        <!-- Barra de filtros por categoría y buscador -->
+        <section class="barra-filtros">
+            <div class="categorias-botones" id="contenedor-categorias">
+                <button class="btn-filtro activo" data-categoria="Todas">Todas</button>
+                <button class="btn-filtro" data-categoria="Anchetas">Anchetas</button>
+                <button class="btn-filtro" data-categoria="Juguetes">Juguetes</button>
+                <button class="btn-filtro" data-categoria="Bolsas de regalo">Bolsas de regalo</button>
+                <button class="btn-filtro" data-categoria="Papelería">Papelería</button>
+               <button class="btn-filtro" data-categoria="Peluches">Peluches</button>
+                <button class="btn-filtro" data-categoria="Otros">Otros</button>
+            </div>
+
+            <input type="text" id="buscador" class="buscador" placeholder="🔍 Buscar regalo...">
+        </section>
+
+        <!-- Aquí se mostrarán las tarjetas de los productos -->
+        <section class="grid-productos" id="catalogo-productos">
+            <!-- Se llena automáticamente con JavaScript -->
+        </section>
+    </main>
+
+    <!-- Conectamos los archivos JS en orden -->
+     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+    <script src="js/datos.js"></script>
+    <script src="js/tienda.js"></script>
+</body>
+</html>
